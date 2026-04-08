@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build nano-timer",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-O2",
+        "-std=c++17",
+        "-mwindows",
+        "-municode",
+        "src/config.cpp",
+        "src/input.cpp",
+        "src/main.cpp",
+        "src/render.cpp",
+        "src/sound.cpp",
+        "src/timer.cpp",
+        "src/winmain.cpp",
+        "-Iinclude",
+        "-o",
+        "build/nano-timer.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "release nano-timer",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/make-release.ps1"
+      ]
+    }
+  ]
+}
